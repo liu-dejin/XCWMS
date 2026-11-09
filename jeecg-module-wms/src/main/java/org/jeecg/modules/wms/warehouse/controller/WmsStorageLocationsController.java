@@ -52,7 +52,7 @@ import org.apache.shiro.authz.annotation.RequiresPermissions;
 public class WmsStorageLocationsController extends JeecgController<WmsStorageLocations, IWmsStorageLocationsService> {
 	@Autowired
 	private IWmsStorageLocationsService wmsStorageLocationsService;
-	
+
 	/**
 	 * 分页列表查询
 	 *
@@ -69,12 +69,13 @@ public class WmsStorageLocationsController extends JeecgController<WmsStorageLoc
 								   @RequestParam(name="pageNo", defaultValue="1") Integer pageNo,
 								   @RequestParam(name="pageSize", defaultValue="10") Integer pageSize,
 								   HttpServletRequest req) {
-        QueryWrapper<WmsStorageLocations> queryWrapper = QueryGenerator.initQueryWrapper(wmsStorageLocations, req.getParameterMap());
-		Page<WmsStorageLocations> page = new Page<WmsStorageLocations>(pageNo, pageSize);
-		IPage<WmsStorageLocations> pageList = wmsStorageLocationsService.page(page, queryWrapper);
+//        QueryWrapper<WmsStorageLocations> queryWrapper = QueryGenerator.initQueryWrapper(wmsStorageLocations, req.getParameterMap());
+//		Page<WmsStorageLocations> page = new Page<WmsStorageLocations>(pageNo, pageSize);
+//		IPage<WmsStorageLocations> pageList = wmsStorageLocationsService.page(page, queryWrapper);
+		IPage<WmsStorageLocations> pageList = wmsStorageLocationsService.queryList(wmsStorageLocations, pageNo, pageSize);
 		return Result.OK(pageList);
 	}
-	
+
 	/**
 	 *   添加
 	 *
@@ -88,8 +89,9 @@ public class WmsStorageLocationsController extends JeecgController<WmsStorageLoc
 	public Result<String> add(@RequestBody WmsStorageLocations wmsStorageLocations) {
 		wmsStorageLocationsService.save(wmsStorageLocations);
 		return Result.OK("添加成功！");
+
 	}
-	
+
 	/**
 	 *  编辑
 	 *
@@ -104,7 +106,34 @@ public class WmsStorageLocationsController extends JeecgController<WmsStorageLoc
 		wmsStorageLocationsService.updateById(wmsStorageLocations);
 		return Result.OK("编辑成功!");
 	}
-	
+
+	 /**
+	  *   通过id启用储位
+	  *
+	  * @param id
+	  * @return
+	  */
+	 @AutoLog(value = "储位表-通过id启用储位")
+	 @Operation(summary="储位表-通过id启用储位")
+	 @RequestMapping(value = "/enable")
+	 public Result<String> enable(@RequestParam(name="id",required=true) String id) {
+		 wmsStorageLocationsService.enable(id);
+		 return Result.OK("启用储位成功!");
+	 }
+	 /**
+	  *   通过id禁用储位
+	  *
+	  * @param id
+	  * @return
+	  */
+	 @AutoLog(value = "储位表-通过id禁用储位")
+	 @Operation(summary="储位表-通过id禁用储位")
+	 @RequestMapping(value = "/disable")
+	 public Result<String> disable(@RequestParam(name="id",required=true) String id) {
+		 wmsStorageLocationsService.disable(id);
+		 return Result.OK("禁用储位成功!");
+	 }
+
 	/**
 	 *   通过id删除
 	 *
@@ -119,7 +148,7 @@ public class WmsStorageLocationsController extends JeecgController<WmsStorageLoc
 		wmsStorageLocationsService.removeById(id);
 		return Result.OK("删除成功!");
 	}
-	
+
 	/**
 	 *  批量删除
 	 *
@@ -134,7 +163,7 @@ public class WmsStorageLocationsController extends JeecgController<WmsStorageLoc
 		this.wmsStorageLocationsService.removeByIds(Arrays.asList(ids.split(",")));
 		return Result.OK("批量删除成功!");
 	}
-	
+
 	/**
 	 * 通过id查询
 	 *
