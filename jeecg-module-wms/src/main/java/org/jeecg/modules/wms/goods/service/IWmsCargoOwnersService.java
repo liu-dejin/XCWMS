@@ -10,5 +10,8 @@ import com.baomidou.mybatisplus.extension.service.IService;
  * @Version: V1.0
  */
 public interface IWmsCargoOwnersService extends IService<WmsCargoOwners> {
-
+    /**
+     * 货主添加
+     */
+    void add (WmsCargoOwners wmsCargoOwners);
 }
