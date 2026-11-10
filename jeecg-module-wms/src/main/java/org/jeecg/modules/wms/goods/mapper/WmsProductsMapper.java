@@ -14,4 +14,9 @@ import com.baomidou.mybatisplus.core.mapper.BaseMapper;
  */
 public interface WmsProductsMapper extends BaseMapper<WmsProducts> {
 
+    /**
+     * 分页查询商品信息表
+     * @param wmsProducts
+     */
+    List<WmsProducts> queryList(WmsProducts wmsProducts);
 }

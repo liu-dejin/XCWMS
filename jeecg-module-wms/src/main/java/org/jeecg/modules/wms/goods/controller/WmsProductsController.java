@@ -52,7 +52,7 @@ import org.apache.shiro.authz.annotation.RequiresPermissions;
 public class WmsProductsController extends JeecgController<WmsProducts, IWmsProductsService> {
 	@Autowired
 	private IWmsProductsService wmsProductsService;
-	
+
 	/**
 	 * 分页列表查询
 	 *
@@ -69,12 +69,14 @@ public class WmsProductsController extends JeecgController<WmsProducts, IWmsProd
 								   @RequestParam(name="pageNo", defaultValue="1") Integer pageNo,
 								   @RequestParam(name="pageSize", defaultValue="10") Integer pageSize,
 								   HttpServletRequest req) {
-        QueryWrapper<WmsProducts> queryWrapper = QueryGenerator.initQueryWrapper(wmsProducts, req.getParameterMap());
-		Page<WmsProducts> page = new Page<WmsProducts>(pageNo, pageSize);
-		IPage<WmsProducts> pageList = wmsProductsService.page(page, queryWrapper);
+//        QueryWrapper<WmsProducts> queryWrapper = QueryGenerator.initQueryWrapper(wmsProducts, req.getParameterMap());
+//		Page<WmsProducts> page = new Page<WmsProducts>(pageNo, pageSize);
+//		IPage<WmsProducts> pageList = wmsProductsService.page(page, queryWrapper);
+
+		IPage<WmsProducts> pageList = wmsProductsService.queryList(wmsProducts, pageNo, pageSize);
 		return Result.OK(pageList);
 	}
-	
+
 	/**
 	 *   添加
 	 *
@@ -89,7 +91,7 @@ public class WmsProductsController extends JeecgController<WmsProducts, IWmsProd
 		wmsProductsService.save(wmsProducts);
 		return Result.OK("添加成功！");
 	}
-	
+
 	/**
 	 *  编辑
 	 *
@@ -104,8 +106,36 @@ public class WmsProductsController extends JeecgController<WmsProducts, IWmsProd
 		wmsProductsService.updateById(wmsProducts);
 		return Result.OK("编辑成功!");
 	}
-	
-	/**
+
+	 /**
+	  *   通过id启用商品信息
+	  *
+	  * @param id
+	  * @return
+	  */
+	 @AutoLog(value = "商品信息表-通过id启用商品信息")
+	 @Operation(summary="商品信息表-通过id启用商品信息")
+	 @RequestMapping(value = "/enable")
+	 public Result<String> enable(@RequestParam(name="id",required=true) String id) {
+		 wmsProductsService.enable(id);
+		 return Result.OK("启用商品信息成功!");
+	 }
+	 /**
+	  *   通过id禁用商品信息
+	  *
+	  * @param id
+	  * @return
+	  */
+	 @AutoLog(value = "商品信息表-通过id禁用商品信息")
+	 @Operation(summary="商品信息表-通过id禁用商品信息")
+	 @RequestMapping(value = "/disable")
+	 public Result<String> disable(@RequestParam(name="id",required=true) String id) {
+		 wmsProductsService.disable(id);
+		 return Result.OK("禁用商品信息成功!");
+	 }
+
+
+	 /**
 	 *   通过id删除
 	 *
 	 * @param id
@@ -119,7 +149,7 @@ public class WmsProductsController extends JeecgController<WmsProducts, IWmsProd
 		wmsProductsService.removeById(id);
 		return Result.OK("删除成功!");
 	}
-	
+
 	/**
 	 *  批量删除
 	 *
@@ -134,7 +164,7 @@ public class WmsProductsController extends JeecgController<WmsProducts, IWmsProd
 		this.wmsProductsService.removeByIds(Arrays.asList(ids.split(",")));
 		return Result.OK("批量删除成功!");
 	}
-	
+
 	/**
 	 * 通过id查询
 	 *

@@ -8,6 +8,7 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.annotation.TableLogic;
+import com.baomidou.mybatisplus.annotation.TableField;
 import org.jeecg.common.constant.ProvinceCityArea;
 import org.jeecg.common.util.SpringContextUtils;
 import lombok.Data;
@@ -141,4 +142,20 @@ public class WmsProducts implements Serializable {
 	@Excel(name = "商品品牌", width = 15)
     @Schema(description = "商品品牌")
     private java.lang.String productBrand;
+
+	/**货主名称*/
+	@Excel(name = "货主名称", width = 15)
+    @Schema(description = "货主名称")
+    @TableField(exist = false)
+    private java.lang.String ownerName;
+	/**一级分类名称*/
+	@Excel(name = "一级分类名称", width = 15)
+    @Schema(description = "一级分类名称")
+    @TableField(exist = false)
+    private java.lang.String categoryName;
+	/**商品品牌名称*/
+	@Excel(name = "商品品牌名称", width = 15)
+    @Schema(description = "商品品牌名称")
+    @TableField(exist = false)
+    private java.lang.String brandName;
 }

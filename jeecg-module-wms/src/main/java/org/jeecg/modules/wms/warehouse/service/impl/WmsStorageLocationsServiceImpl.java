@@ -28,8 +28,8 @@ public class WmsStorageLocationsServiceImpl extends ServiceImpl<WmsStorageLocati
     @Override
     public IPage<WmsStorageLocations> queryList(WmsStorageLocations wmsStorageLocations, Integer pageNo, Integer pageSize) {
         Page<WmsStorageLocations> p = PageHelper.startPage(pageNo, pageSize);
-        List<WmsStorageLocations> locations = baseMapper.queryList(wmsStorageLocations);
         PageDTO<WmsStorageLocations> wmsStorageLocationsPageDTO = new PageDTO<>();
+        List<WmsStorageLocations> locations = baseMapper.queryList(wmsStorageLocations);
         wmsStorageLocationsPageDTO.setRecords(locations);
         wmsStorageLocationsPageDTO.setTotal(p.getTotal());
         wmsStorageLocationsPageDTO.setPages(p.getPages());
