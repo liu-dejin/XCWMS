@@ -22,7 +22,7 @@ import lombok.experimental.Accessors;
 /**
  * @Description: 商品品牌
  * @Author: jeecg-boot
- * @Date:   2026-11-09
+ * @Date:   2025-07-19
  * @Version: V1.0
  */
 @Data
@@ -36,37 +36,36 @@ public class WmsProductBrand implements Serializable {
 	/**主键*/
 	@TableId(type = IdType.ASSIGN_ID)
     @Schema(description = "主键")
-    private java.lang.String id;
+    private String id;
 	/**创建人*/
     @Schema(description = "创建人")
-    private java.lang.String createBy;
+    private String createBy;
 	/**创建日期*/
 	@JsonFormat(timezone = "GMT+8",pattern = "yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
     @Schema(description = "创建日期")
-    private java.util.Date createTime;
+    private Date createTime;
 	/**更新人*/
     @Schema(description = "更新人")
-    private java.lang.String updateBy;
+    private String updateBy;
 	/**更新日期*/
 	@JsonFormat(timezone = "GMT+8",pattern = "yyyy-MM-dd HH:mm:ss")
     @DateTimeFormat(pattern="yyyy-MM-dd HH:mm:ss")
     @Schema(description = "更新日期")
-    private java.util.Date updateTime;
+    private Date updateTime;
 	/**所属部门*/
     @Schema(description = "所属部门")
-    private java.lang.String sysOrgCode;
+    private String sysOrgCode;
 	/**品牌名称*/
 	@Excel(name = "品牌名称", width = 15)
     @Schema(description = "品牌名称")
-    private java.lang.String name;
+    private String name;
 	/**品牌logo*/
 	@Excel(name = "品牌logo", width = 15)
     @Schema(description = "品牌logo")
-    private java.lang.String logo;
+    private String logo;
 	/**状态*/
-	@Excel(name = "状态", width = 15, dicCode = "wms_status")
-	@Dict(dicCode = "wms_status")
+	@Excel(name = "状态", width = 15)
     @Schema(description = "状态")
-    private java.lang.String status;
+    private String status;
 }

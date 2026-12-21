@@ -1,35 +1,24 @@
 package org.jeecg.modules.wms.goods.service;
 
-import com.baomidou.mybatisplus.core.metadata.IPage;
 import org.jeecg.modules.wms.goods.entity.WmsProducts;
 import com.baomidou.mybatisplus.extension.service.IService;
 
 /**
  * @Description: 商品信息表
  * @Author: jeecg-boot
- * @Date:   2026-11-09
+ * @Date:   2025-04-14
  * @Version: V1.0
  */
 public interface IWmsProductsService extends IService<WmsProducts> {
 
     /**
-     * 分页查询商品信息表
-     * @param wmsProducts
-     * @param pageNo
-     * @param pageSize
-     * @return
+     * 添加商品
      */
-    IPage<WmsProducts> queryList(WmsProducts wmsProducts, Integer pageNo, Integer pageSize);
+    void add(WmsProducts wmsProducts);
 
     /**
-     * 启用
-     * @param id
+     * 修改商品
      */
-    void enable(String id);
+    void edit(WmsProducts wmsProducts);
 
-    /**
-     * 禁用
-     * @param id
-     */
-    void disable(String id);
 }
